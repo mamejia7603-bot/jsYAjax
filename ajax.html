@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio AJAX</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Ejercicio 5 - AJAX</h1>
+</header>
+
+<div class="container">
+
+    <label><strong>URL:</strong></label>
+
+    <input type="text" id="url">
+
+    <button onclick="cargarContenido()">
+        Mostrar Contenidos
+    </button>
+
+    <h2>Contenido</h2>
+    <div id="contenido" class="resultado"></div>
+
+    <h2>Estado de la petición</h2>
+    <div id="estado" class="resultado"></div>
+
+    <h2>Cabeceras HTTP</h2>
+    <div id="cabeceras" class="resultado"></div>
+
+    <h2>Código de estado</h2>
+    <div id="codigo" class="resultado"></div>
+
+    <a href="index.html" class="volver">
+        Volver al menú
+    </a>
+
+</div>
+
+<script>
+
+// Requisito AJAX #1
+window.onload = function(){
+
+    document.getElementById("url").value =
+        window.location.href;
+};
+
+function cargarContenido(){
+
+    let url =
+        document.getElementById("url").value;
+
+    let xhr =
+        new XMLHttpRequest();
+
+    xhr.onreadystatechange = function(){
+
+        let estadoTexto = "";
+
+        switch(xhr.readyState){
+
+            case 0:
+                estadoTexto = "Petición no iniciada";
+                break;
+
+            case 1:
+                estadoTexto = "Conexión establecida";
+                break;
+
+            case 2:
+                estadoTexto = "Solicitud recibida";
+                break;
+
+            case 3:
+                estadoTexto = "Procesando respuesta";
+                break;
+
+            case 4:
+                estadoTexto = "Petición completada";
+                break;
+        }
+
+        document.getElementById("estado")
+            .innerHTML = estadoTexto;
+
+        if(xhr.readyState === 4){
+
+            // Requisito AJAX #2
+            document.getElementById("contenido")
+                .textContent =
+                xhr.responseText;
+
+            // Requisito AJAX #4
+            document.getElementById("cabeceras")
+                .textContent =
+                xhr.getAllResponseHeaders();
+
+            // Requisito AJAX #5
+            document.getElementById("codigo")
+                .innerHTML =
+                xhr.status +
+                " - " +
+                xhr.statusText;
+        }
+    };
+
+    xhr.open("GET", url, true);
+
+    xhr.send();
+}
+
+</script>
+
+</body>
+</html>

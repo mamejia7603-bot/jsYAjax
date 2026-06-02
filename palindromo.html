@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Palíndromos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Ejercicio 1 - Palíndromos</h1>
+</header>
+
+<div class="container">
+
+    <input type="text" id="texto"
+           placeholder="Ingrese una palabra o frase">
+
+    <button onclick="verificar()">
+        Verificar
+    </button>
+
+    <div id="resultado" class="resultado"></div>
+
+    <a href="index.html" class="volver">
+        Volver al menú
+    </a>
+
+</div>
+
+<script>
+
+function verificar(){
+
+    let texto =
+        document.getElementById("texto").value;
+
+    let limpio =
+        texto.toLowerCase()
+        .replace(/[\W_]/g,'');
+
+    let invertido =
+        limpio.split('')
+        .reverse()
+        .join('');
+
+    if(limpio === invertido){
+
+        document.getElementById("resultado")
+        .innerHTML =
+        "✅ Es un palíndromo";
+
+    }else{
+
+        document.getElementById("resultado")
+        .innerHTML =
+        "❌ No es un palíndromo";
+    }
+}
+
+</script>
+
+</body>
+</html>

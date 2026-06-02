@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Detector de Vocales</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Ejercicios 3 y 4 - Vocales</h1>
+</header>
+
+<div class="container">
+
+    <textarea id="frase"
+        rows="5"
+        placeholder="Escriba una frase"></textarea>
+
+    <button onclick="mostrarVocales()">
+        Mostrar Vocales
+    </button>
+
+    <button onclick="contarVocales()">
+        Contar Vocales
+    </button>
+
+    <div id="vocales" class="resultado"></div>
+
+    <div id="conteo" class="resultado"></div>
+
+    <a href="index.html" class="volver">
+        Volver al menú
+    </a>
+
+</div>
+
+<script>
+
+function mostrarVocales(){
+
+    let frase =
+        document.getElementById("frase").value;
+
+    let resultado =
+        frase.match(/[aeiouáéíóú]/gi);
+
+    document.getElementById("vocales")
+        .innerHTML =
+        resultado ?
+        "Vocales encontradas: " +
+        resultado.join(", ")
+        :
+        "No se encontraron vocales";
+}
+
+function contarVocales(){
+
+    let frase =
+        document.getElementById("frase")
+        .value
+        .toLowerCase();
+
+    let contador = {
+        a:0,
+        e:0,
+        i:0,
+        o:0,
+        u:0
+    };
+
+    for(let letra of frase){
+
+        if(contador.hasOwnProperty(letra)){
+            contador[letra]++;
+        }
+    }
+
+    document.getElementById("conteo")
+        .innerHTML =
+
+        "<strong>Conteo de vocales</strong><br><br>" +
+
+        "A = " + contador.a + "<br>" +
+        "E = " + contador.e + "<br>" +
+        "I = " + contador.i + "<br>" +
+        "O = " + contador.o + "<br>" +
+        "U = " + contador.u;
+}
+
+</script>
+
+</body>
+</html>
